@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f7f8fa;
+  --color-ink: #171a20;
+  --color-card: #ffffff;
+  --color-line: #e2e5e9;
+  --color-ok: #16866b;
+  --color-warn: #d49b30;
+  --color-ng: #d94c4c;
+  --color-sub: #737985;
+  --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "palt";
+}
+
+/* 状態変化を伝えるためのアニメーション（装飾目的では使わない） */
+@keyframes bs-pop {
+  0% { transform: scale(0.96); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes bs-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bs-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(217 76 76 / 0.45); }
+  70% { box-shadow: 0 0 0 10px rgb(217 76 76 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(217 76 76 / 0); }
+}
+.anim-pop { animation: bs-pop 0.35s ease-out; }
+.anim-fade-in { animation: bs-fade-in 0.25s ease-out; }
+.anim-pulse-ring { animation: bs-pulse-ring 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-fade-in, .anim-pulse-ring { animation: none; }
+}
+
+/* React Flow の細部をデザインに合わせる */
+.react-flow__attribution { display: none; }
+.react-flow__controls { box-shadow: none; border: 1px solid var(--color-line); border-radius: 8px; overflow: hidden; }
+.react-flow__minimap { border: 1px solid var(--color-line); border-radius: 8px; }
